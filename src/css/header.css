@@ -1,0 +1,116 @@
+/* Site header: fixed, transparent over the hero, fading to navy once the page scrolls. */
+#masthead {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 100;
+	background-color: transparent;
+	color: var(--col-white);
+	transition: background-color 0.35s ease, box-shadow 0.35s ease;
+
+	&.is-scrolled,
+	&.is-solid,
+	&:has(.navbar-collapse.is-open) {
+		background-color: var(--col-dark);
+		box-shadow: 0 1px 0 var(--col-dark-line);
+	}
+
+	& .navbar {
+		min-height: var(--nav-height);
+		gap: var(--space-4);
+	}
+
+	& .navbar-brand {
+		display: inline-flex;
+		align-items: center;
+
+		& img {
+			height: 1.75rem;
+			width: auto;
+		}
+	}
+
+	& .navbar-toggler {
+		color: var(--col-white);
+		border-color: var(--col-dark-line);
+	}
+
+	& .nav-link {
+		color: var(--col-white);
+		font-size: 0.8125rem;
+		font-weight: var(--fw-700);
+		padding: var(--space-2) 0;
+		transition: color 0.3s;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--col-accent);
+		}
+	}
+
+	& .navbar-collapse.is-open {
+		background-color: var(--col-dark);
+		border-top-color: var(--col-dark-line);
+	}
+
+	& .dropdown-menu {
+		background-color: var(--col-dark);
+		border-color: var(--col-dark-line);
+
+		& .nav-link {
+			padding: var(--space-2) var(--space-3);
+			white-space: nowrap;
+		}
+	}
+}
+
+.header-cta {
+	display: none;
+	align-items: center;
+	gap: var(--space-3);
+	margin-left: auto;
+
+	& .header-phone {
+		color: var(--col-accent);
+		font-size: 0.875rem;
+		font-weight: var(--fw-700);
+	}
+}
+
+@media (min-width: 992px) {
+	#masthead .navbar-collapse {
+		margin-left: auto;
+		margin-right: var(--space-4);
+	}
+
+	#masthead .navbar-nav {
+		gap: 1.75rem;
+	}
+
+	.header-cta {
+		display: flex;
+		margin-left: 0;
+	}
+}
+
+/* Landing-page header: logo and phone only, nothing to click away with. */
+.header--landing .navbar {
+	justify-content: space-between;
+}
+
+.header--landing .header-cta {
+	display: flex;
+}
+
+/* Logged-in admin bar sits above the fixed header. */
+.admin-bar #masthead {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+html {
+	scroll-padding-top: calc(var(--nav-height) + 1rem);
+}
+
+/* When the page does not open with a dark band the header has nothing to sit on: give the page its own offset. */
+.has-solid-header main {
+	padding-top: var(--nav-height);
+}

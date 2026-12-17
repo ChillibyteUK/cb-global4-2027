@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/staff-quotes",
+	"title": "CB Staff testimonials",
+	"category": "cb-global4-2027",
+	"icon": "format-quote",
+	"description": "Two staff quotes (one light, one dark) set into a photo mosaic of six team pictures.",
+	"attributes": {
+		"tone": { "type": "string", "default": "grey" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"quotes": { "type": "array", "default": [] },
+		"photos": { "type": "array", "default": [] }
+	},
+	"supports": { "anchor": true, "className": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

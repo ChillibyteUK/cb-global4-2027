@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/areas",
+	"title": "CB Areas we cover",
+	"category": "cb-global4-2027",
+	"icon": "location-alt",
+	"description": "Head-office card plus a grid of town/city pages, for local SEO. Each location links to its own page.",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"officeLabel": { "type": "string", "default": "" },
+		"officeTitle": { "type": "string", "default": "" },
+		"officeText": { "type": "string", "default": "" },
+		"locations": { "type": "array", "default": [] }
+	},
+	"supports": { "anchor": true, "className": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

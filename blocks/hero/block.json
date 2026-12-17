@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/hero",
+	"title": "CB Hero",
+	"category": "cb-global4-2027",
+	"icon": "cover-image",
+	"attributes": {
+		"layout": { "type": "string", "default": "page" },
+		"breadcrumb": { "type": "boolean", "default": true },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"lead": { "type": "string", "default": "" },
+		"primaryLabel": { "type": "string", "default": "" },
+		"primaryUrl": { "type": "string", "default": "" },
+		"primaryBlank": { "type": "boolean", "default": false },
+		"secondaryLabel": { "type": "string", "default": "" },
+		"secondaryUrl": { "type": "string", "default": "" },
+		"secondaryBlank": { "type": "boolean", "default": false },
+		"bgImage": { "type": "number", "default": 0 },
+		"bgImageUrl": { "type": "string", "default": "" },
+		"overlay": { "type": "number", "default": 70 },
+		"sideImage": { "type": "number", "default": 0 },
+		"sideImageUrl": { "type": "string", "default": "" },
+		"formShortcode": { "type": "string", "default": "" }
+	},
+	"supports": { "anchor": true, "className": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

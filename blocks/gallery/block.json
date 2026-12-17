@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/gallery",
+	"title": "CB Gallery",
+	"category": "cb-global4-2027",
+	"icon": "format-gallery",
+	"description": "Image gallery as an even grid or a photo mosaic, with optional captions.",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"layout": { "type": "string", "default": "grid" },
+		"columns": { "type": "string", "default": "3" },
+		"items": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

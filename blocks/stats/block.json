@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/stats",
+	"title": "CB Stats",
+	"category": "cb-global4-2027",
+	"icon": "chart-bar",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"style": { "type": "string", "default": "band" },
+		"columns": { "type": "number", "default": 0 },
+		"flip": { "type": "boolean", "default": false },
+		"countUp": { "type": "boolean", "default": true },
+		"buttonLabel": { "type": "string", "default": "" },
+		"buttonUrl": { "type": "string", "default": "" },
+		"button2Label": { "type": "string", "default": "" },
+		"button2Url": { "type": "string", "default": "" },
+		"items": { "type": "array", "default": [] }
+	},
+	"supports": { "anchor": true, "className": true },
+	"editorScript": "file:./build/index.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/form",
+	"title": "CB Form",
+	"category": "cb-global4-2027",
+	"icon": "feedback",
+	"attributes": {
+		"tone": { "type": "string", "default": "grey" },
+		"layout": { "type": "string", "default": "split" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"formId": { "type": "number", "default": 0 },
+		"cardTitle": { "type": "string", "default": "" },
+		"showContact": { "type": "boolean", "default": false },
+		"contactTitle": { "type": "string", "default": "" },
+		"contactText": { "type": "string", "default": "" }
+	},
+	"supports": { "anchor": true, "className": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

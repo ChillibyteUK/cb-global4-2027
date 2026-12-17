@@ -1,0 +1,102 @@
+/* Gallery: even grid or mosaic. */
+.cb-gallery__list {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cb-gallery__item {
+	margin: 0;
+	min-width: 0;
+}
+
+.cb-gallery__figure {
+	position: relative;
+	height: 100%;
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background-color: var(--col-surface-2);
+}
+
+.cb-gallery__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	aspect-ratio: 4 / 3;
+	transition: transform 0.5s;
+}
+
+.cb-gallery__figure:hover .cb-gallery__img {
+	transform: scale(1.03);
+}
+
+.cb-gallery__caption {
+	padding: 0.75rem 1rem;
+	font-size: var(--fs-small);
+	color: var(--col-text);
+	background-color: var(--col-white);
+}
+
+.section--dark .cb-gallery__caption {
+	background-color: var(--col-dark);
+	color: var(--col-on-dark);
+}
+
+@media (min-width: 992px) {
+	.cb-gallery--grid .cb-gallery__list {
+		grid-template-columns: repeat(var(--gallery-cols, 3), minmax(0, 1fr));
+	}
+}
+
+/* Mosaic: repeating 8-tile pattern on a 4-column grid; caption overlays the photo. */
+.cb-gallery--mosaic .cb-gallery__list {
+	grid-auto-rows: 11rem;
+	grid-auto-flow: dense;
+
+	@media (min-width: 992px) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-auto-rows: 14rem;
+	}
+}
+
+.cb-gallery--mosaic .cb-gallery__img {
+	aspect-ratio: auto;
+}
+
+.cb-gallery--mosaic .cb-gallery__caption {
+	position: absolute;
+	inset: auto 0 0;
+	color: var(--col-white);
+	background: linear-gradient(to top, color-mix(in srgb, var(--col-dark) 85%, transparent), transparent);
+	padding-top: 2rem;
+}
+
+@media (min-width: 992px) {
+	.cb-gallery--mosaic .cb-gallery__item:nth-child(8n + 1) {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+
+	.cb-gallery--mosaic .cb-gallery__item:nth-child(8n + 4) {
+		grid-row: span 2;
+	}
+
+	.cb-gallery--mosaic .cb-gallery__item:nth-child(8n + 6) {
+		grid-column: span 2;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cb-gallery__img {
+		transition: none;
+	}
+
+	.cb-gallery__figure:hover .cb-gallery__img {
+		transform: none;
+	}
+}

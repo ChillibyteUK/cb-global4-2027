@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/feed",
+	"title": "CB Feed (posts, case studies, webinars)",
+	"category": "cb-global4-2027",
+	"icon": "grid-view",
+	"description": "A server-rendered list of case studies, news posts or webinars: latest, hand-picked, related, or a filterable and searchable news index.",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"source": { "type": "string", "default": "posts" },
+		"count": { "type": "number", "default": 3 },
+		"categories": { "type": "array", "items": { "type": "number" }, "default": [] },
+		"selectedIds": { "type": "array", "items": { "type": "number" }, "default": [] },
+		"showFilter": { "type": "boolean", "default": false },
+		"showViewAll": { "type": "boolean", "default": false },
+		"viewAllLabel": { "type": "string", "default": "View all news" },
+		"viewAllUrl": { "type": "string", "default": "/news/" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true
+	},
+	"editorScript": "file:./build/index.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

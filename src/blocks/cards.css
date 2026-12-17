@@ -1,0 +1,385 @@
+/* Cards block: modifiers on the shared .cards-grid / .card (components.css). */
+
+.cb-cards {
+	& .cards-grid {
+		margin-top: 2.5rem;
+	}
+
+	& .cards-grid:first-child {
+		margin-top: 0;
+	}
+
+	& .btn-row {
+		margin-top: 2rem;
+	}
+}
+
+.cb-card {
+	height: 100%;
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: none;
+	}
+
+	& h3 {
+		font-size: var(--fs-h4);
+		line-height: 1.3;
+	}
+
+	& .cb-card__body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		flex: 1 1 auto;
+	}
+
+	& .cb-card__action {
+		margin-top: 0.25rem;
+	}
+
+	& .link-arrow svg {
+		transition: transform 0.3s;
+	}
+
+	&:is(a):hover .link-arrow svg,
+	&:is(a):hover .arrow-circle svg {
+		transform: translateX(4px);
+	}
+
+	&.card--dark p {
+		color: var(--col-on-dark);
+	}
+
+	&.card--dark .link-arrow {
+		color: var(--col-accent);
+	}
+}
+
+.cb-card--align-center {
+	text-align: center;
+	align-items: center;
+
+	& .cb-card__body {
+		align-items: center;
+	}
+}
+
+/* Plain: icon + text, no card chrome (comps' feature icon grid / trust bar). */
+.cb-card--plain {
+	padding: 0;
+	border-color: transparent;
+	background-color: transparent;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 1rem;
+
+	&:is(a):hover {
+		transform: none;
+		border-color: transparent;
+	}
+
+	&.cb-card--align-center {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	&.card--dark {
+		background-color: var(--col-dark);
+		padding: 1.75rem;
+	}
+
+	& h3 {
+		font-size: 1rem;
+	}
+}
+
+/* Icon + title only, side by side. */
+.cb-card--inline {
+	flex-direction: row;
+	align-items: center;
+	gap: 1rem;
+
+	& .cb-card__body {
+		flex: 0 1 auto;
+	}
+}
+
+.cb-card--photo {
+	padding: 0;
+	overflow: hidden;
+	gap: 0;
+
+	& .cb-card__photo {
+		display: block;
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+	}
+
+	& .cb-card__photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	& .cb-card__body,
+	& > .link-arrow,
+	& > .cb-card__footer,
+	& > .cb-card__action {
+		padding-inline: 1.75rem;
+	}
+
+	& .cb-card__body {
+		padding-block: 1.5rem 0.5rem;
+	}
+
+	& > .link-arrow,
+	& > .cb-card__action {
+		padding-bottom: 1.5rem;
+	}
+}
+
+/* Service: footer row with hairline and arrow circle. */
+.cb-card--service {
+	padding: 2rem;
+	min-height: 15rem;
+
+	@media (min-width: 992px) {
+		min-height: 18rem;
+	}
+
+	& .cb-card__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: auto;
+		padding-top: 1.125rem;
+		border-top: 1px solid var(--col-divider);
+		font-size: 0.9375rem;
+		font-weight: var(--fw-700);
+		color: var(--col-heading);
+	}
+
+	&.card--dark .cb-card__footer {
+		border-top-color: var(--col-dark-line);
+		color: var(--col-accent);
+	}
+
+	& .arrow-circle svg {
+		transition: transform 0.3s;
+	}
+}
+
+/* Contact. */
+.cb-card--contact {
+	& .cb-card__contact {
+		display: grid;
+		gap: 0.5rem;
+		margin: auto 0 0;
+		padding: 0.5rem 0 0;
+		list-style: none;
+		font-size: var(--fs-small);
+		font-weight: var(--fw-700);
+
+		& li {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		& a {
+			color: var(--col-link);
+			overflow-wrap: anywhere;
+		}
+	}
+
+	& .cb-card__contact-icon {
+		display: inline-grid;
+		color: var(--col-link);
+
+		& svg {
+			width: 1rem;
+			height: 1rem;
+		}
+	}
+
+	& .cb-card__ext {
+		font-weight: var(--fw-400);
+		color: var(--col-muted);
+	}
+}
+
+.cb-cards--overlap {
+	position: relative;
+	z-index: 1;
+	margin-top: -4rem;
+	padding-top: 0;
+	background-color: transparent;
+}
+
+/* Download: file row. */
+.cb-card--download {
+	flex-direction: row;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.25rem 1.375rem;
+
+	& .cb-card__thumb {
+		flex: none;
+		width: 6rem;
+
+		& img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: var(--radius-sm);
+		}
+	}
+
+	& .cb-card__text {
+		display: grid;
+		gap: 0.125rem;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	& .cb-card__text h3 {
+		font-size: 1rem;
+	}
+
+	& .cb-card__meta {
+		font-size: 0.8125rem;
+		color: var(--col-muted);
+	}
+
+	& .arrow-circle {
+		flex: none;
+		background-color: var(--col-primary);
+		color: var(--col-accent);
+	}
+}
+
+/* Logo: badges, centred wrap so an incomplete last row stays centred. */
+.cb-cards--logo .cards-grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.cb-card--logo {
+	flex: 0 0 100%;
+	align-items: center;
+	text-align: center;
+	height: auto;
+
+	@media (min-width: 640px) {
+		flex-basis: calc((100% - 1.25rem) / 2);
+	}
+
+	@media (min-width: 992px) {
+		flex-basis: calc((100% - (var(--cols, 3) - 1) * 1.25rem) / var(--cols, 3));
+	}
+
+	& .cb-card__logo {
+		display: grid;
+		place-items: center;
+		min-height: 4.5rem;
+
+		& img {
+			max-height: 4rem;
+			max-width: 75%;
+			width: auto;
+			height: auto;
+			object-fit: contain;
+			mix-blend-mode: multiply;
+		}
+	}
+
+	& h3 {
+		font-size: 0.9375rem;
+	}
+
+	& .cb-card__year {
+		font-size: 0.75rem;
+		font-weight: var(--fw-700);
+		letter-spacing: 1px;
+		color: var(--col-link);
+	}
+}
+
+/* Featured first badge: wide dark tile (white logo plate left, text right) spanning all but one column. */
+.cb-card--logo.cb-card--feature {
+	flex-basis: 100%;
+	display: grid;
+	grid-template-columns: 1fr;
+	align-items: center;
+	/* Concentric corners: the plate's radius is the tile's radius minus its border and padding. */
+	--feature-pad: 0.75rem;
+	gap: 0;
+	padding: var(--feature-pad);
+	border-color: var(--col-dark);
+	background-color: var(--col-dark);
+	color: var(--col-on-dark);
+	text-align: left;
+
+	@media (min-width: 768px) {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	}
+
+	@media (min-width: 992px) {
+		flex-basis: calc((100% - (var(--cols, 3) - 1) * 1.25rem) * (var(--cols, 3) - 1) / var(--cols, 3) + (var(--cols, 3) - 2) * 1.25rem);
+	}
+
+	& .cb-card__logo {
+		min-height: 10rem;
+		height: 100%;
+		border-radius: max(0px, calc(var(--radius-lg) - 1.5px - var(--feature-pad)));
+		background-color: var(--col-white);
+
+		& img {
+			max-width: 70%;
+			max-height: 8rem;
+		}
+	}
+
+	& .cb-card__feature-text {
+		display: grid;
+		gap: 0.5rem;
+		min-width: 0;
+		padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+
+		& .eyebrow {
+			margin: 0;
+			color: var(--col-accent);
+		}
+
+		& h3 {
+			margin: 0;
+			font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+			line-height: 1.2;
+			color: var(--col-white);
+		}
+
+		& p {
+			margin: 0;
+			font-size: 0.9375rem;
+			line-height: 1.6;
+			color: var(--col-on-dark);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cb-card .link-arrow svg,
+	.cb-card .arrow-circle svg {
+		transition: none;
+	}
+
+	.cb-card:is(a):hover .link-arrow svg,
+	.cb-card:is(a):hover .arrow-circle svg {
+		transform: none;
+	}
+}

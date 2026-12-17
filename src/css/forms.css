@@ -1,0 +1,133 @@
+/* Minimal, deliberately unopinionated form base — expected to be overridden per project. */
+
+input,
+textarea,
+select,
+button {
+	font-family: inherit;
+	font-size: inherit;
+}
+
+label {
+	display: block;
+	margin-bottom: var(--space-1);
+	font-size: 0.8125rem;
+	font-weight: var(--fw-700);
+	color: var(--col-heading);
+}
+
+/* Excludes button/checkbox/radio/range/color/file/image input types —
+   they're still <input> elements but this block/border/padding treatment
+   is meant for text-like fields only. Excluding them from the selector
+   entirely (rather than applying the rule then reverting it for those
+   types) means this rule never touches them in the first place — robust
+   regardless of style load order, unlike an "apply then all:revert" pass
+   which can fight with e.g. ACF's own admin CSS for its radio/checkbox UI
+   if that CSS happens to load earlier in the same document. */
+/* Gravity Forms Consent field — checkbox + its acceptance label render as
+   siblings inside .ginput_container_consent (input, space, label), not
+   wrapped together, so this overrides the global block label above to keep
+   both on one line. */
+.ginput_container_consent {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+}
+
+.ginput_container_consent label {
+	display: inline;
+	margin-bottom: 0;
+}
+
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="image"]),
+textarea,
+select {
+	display: block;
+	width: 100%;
+	padding: var(--space-2);
+	border: 1.5px solid var(--col-border);
+	border-radius: var(--radius-sm);
+	padding: 0.8125rem 0.875rem;
+	background-color: var(--col-white);
+	color: var(--col-body);
+
+	&:focus-visible {
+		outline: 2px solid var(--col-accent);
+		outline-offset: 1px;
+		border-color: var(--col-accent);
+	}
+}
+
+/* Buttons — Bootstrap-style names, own implementation. .btn alone is the
+   brand's solid primary button; modifiers below swap the colour treatment. */
+.btn,
+.gform_button,
+.wpcf7-submit,
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	padding: 0.9375rem 1.5rem;
+	border: 1.5px solid var(--col-primary);
+	border-radius: var(--radius-sm);
+	background-color: var(--col-primary);
+	color: var(--col-on-primary);
+	font-weight: var(--fw-700);
+	font-size: 0.9375rem;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+
+	&:hover {
+		background-color: var(--col-primary-hover);
+		border-color: var(--col-primary-hover);
+		color: var(--col-on-primary);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--col-accent);
+		outline-offset: 2px;
+	}
+}
+
+.btn-accent {
+	background-color: var(--col-accent);
+	border-color: var(--col-accent);
+	color: var(--col-on-accent);
+
+	&:hover {
+		background-color: var(--col-white);
+		border-color: var(--col-white);
+		color: var(--col-on-accent);
+	}
+}
+
+.btn-ghost {
+	background-color: transparent;
+	border-color: var(--col-primary);
+	color: var(--col-primary);
+
+	&:hover {
+		background-color: var(--col-primary);
+		color: var(--col-on-primary);
+	}
+}
+
+.btn-ghost-light {
+	background-color: transparent;
+	border-color: var(--col-dark-line);
+	color: var(--col-white);
+
+	&:hover {
+		background-color: var(--col-white);
+		border-color: var(--col-white);
+		color: var(--col-dark);
+	}
+}
+
+.btn-sm {
+	padding: 0.625rem 1rem;
+	font-size: 0.8125rem;
+}

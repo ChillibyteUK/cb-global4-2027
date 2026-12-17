@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/logos",
+	"title": "CB Logos",
+	"category": "cb-global4-2027",
+	"icon": "images-alt2",
+	"description": "Client / partner logos as a trusted-by row, a grid, or an infinite marquee.",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"style": { "type": "string", "default": "grid" },
+		"columns": { "type": "string", "default": "6" },
+		"align": { "type": "string", "default": "center" },
+		"mono": { "type": "boolean", "default": false },
+		"logos": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

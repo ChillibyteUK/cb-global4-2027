@@ -1,0 +1,51 @@
+/* Intro: plain text section. */
+.cb-intro__head > :last-child {
+	margin-bottom: 0;
+}
+
+.cb-intro__body {
+	max-width: 46rem;
+
+	& .lead p,
+	& .cb-intro__content > * {
+		margin: 0 0 var(--space-3);
+	}
+
+	& .lead > :last-child,
+	& .cb-intro__content > :last-child {
+		margin-bottom: 0;
+	}
+
+	& .cb-intro__content {
+		margin-top: var(--space-3);
+	}
+}
+
+.cb-intro--stack {
+	& .cb-intro__head {
+		max-width: 46rem;
+		margin-bottom: var(--space-4);
+	}
+
+	& .cb-intro__head:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.cb-intro--split {
+	& .section__inner {
+		display: grid;
+		gap: var(--space-4) 4rem;
+		align-items: start;
+	}
+
+	& .cb-intro__body {
+		max-width: none;
+	}
+
+	@media (min-width: 992px) {
+		& .section__inner {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+}

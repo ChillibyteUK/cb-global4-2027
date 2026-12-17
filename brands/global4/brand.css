@@ -1,0 +1,39 @@
+/*
+ * Brand: Global 4 Communications.
+ * Loaded after theme.min.css when CB_BRAND is 'global4' (the default).
+ * Overrides the SEMANTIC tokens from src/css/tokens.css only — never add
+ * component CSS here. Values come from the client artefact palette
+ * ("Global 4 website refresh"), which wins over the legacy theme tokens.
+ * Run `pnpm run generate-theme-json` after editing: it reads this file.
+ */
+
+@font-face {
+	font-family: "Inter";
+	src: url("fonts/InterVariable.woff2") format("woff2-variations");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--col-primary: #0c182b;
+	--col-primary-hover: #1d2c44;
+	--col-on-primary: #ffffff;
+	--col-accent: #80b1df;
+	--col-on-accent: #0c182b;
+	--col-dark: #0c182b;
+	--col-dark-line: rgba(128, 177, 223, 0.22);
+	--col-on-dark: #c9d6e4;
+	--col-on-dark-muted: #a9b8c9;
+	--col-heading: #0c182b;
+	--col-text: #3d4a5c;
+	--col-muted: #5a6778;
+	--col-link: #3f6f9c;
+	--col-surface: #f3f6f9;
+	--col-surface-2: #eef2f6;
+	--col-surface-3: #e7f0f9;
+	--col-divider: #dfe7ef;
+	--col-border: #cfd9e4;
+
+	--font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

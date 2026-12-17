@@ -1,0 +1,182 @@
+/* Logos: row (trusted-by strip), grid, marquee. */
+.cb-logos__label {
+	margin: 0 0 1.5rem;
+	text-align: center;
+	font-size: 0.8125rem;
+	color: var(--col-muted);
+}
+
+.section--dark .cb-logos__label {
+	color: var(--col-on-dark-muted);
+}
+
+.cb-logos__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5rem 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cb-logos__item {
+	display: grid;
+	place-items: center;
+	margin: 0;
+}
+
+.cb-logos__link {
+	display: grid;
+	place-items: center;
+	border-radius: var(--radius-sm);
+
+	&:focus-visible {
+		outline: 2px solid var(--col-accent);
+		outline-offset: 4px;
+	}
+}
+
+.cb-logos__img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 9rem;
+	max-height: 2.75rem;
+	object-fit: contain;
+}
+
+.cb-logos--row {
+	&.section--dark .cb-logos__list {
+		opacity: 0.85;
+	}
+
+	& .cb-logos__list {
+		justify-content: center;
+
+		@media (min-width: 992px) {
+			justify-content: space-between;
+		}
+	}
+}
+
+.cb-logos--grid .cb-logos__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2rem 1.5rem;
+	justify-items: center;
+
+	@media (min-width: 640px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	@media (min-width: 992px) {
+		grid-template-columns: repeat(var(--logo-cols, 6), minmax(0, 1fr));
+	}
+}
+
+.cb-logos--grid .cb-logos__img {
+	max-width: 100%;
+	max-height: 4rem;
+}
+
+.cb-logos--grid:not(.is-left) .section-head,
+.cb-logos--grid:not(.is-left) .eyebrow {
+	text-align: center;
+	justify-items: center;
+}
+
+.cb-logos--grid:not(.is-left) .section-head h2 {
+	margin-inline: auto;
+}
+
+/* One-colour logos */
+.is-mono .cb-logos__img {
+	filter: grayscale(1);
+	opacity: 0.8;
+}
+
+.section--dark.is-mono .cb-logos__img {
+	filter: none;
+	opacity: 0.85;
+}
+
+/* Marquee: duplicated track, pure CSS */
+.cb-logos--full {
+	overflow: hidden;
+	padding-inline: 0;
+}
+
+.cb-logos__marquee {
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+	mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.cb-logos__track {
+	display: flex;
+	width: max-content;
+	animation: cb-logos-scroll var(--marquee-duration, 40s) linear infinite;
+}
+
+.cb-logos--marquee .cb-logos__list {
+	flex-wrap: nowrap;
+	flex: none;
+	gap: 4rem;
+	padding-right: 4rem;
+}
+
+.cb-logos--marquee .cb-logos__img {
+	max-width: 12rem;
+	max-height: 3.75rem;
+}
+
+.cb-logos__marquee:hover .cb-logos__track,
+.cb-logos__marquee:focus-within .cb-logos__track {
+	animation-play-state: paused;
+}
+
+@keyframes cb-logos-scroll {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cb-logos__track {
+		width: auto;
+		animation: none;
+	}
+
+	.cb-logos__marquee {
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	.cb-logos--marquee .cb-logos__list {
+		flex-wrap: wrap;
+		justify-content: center;
+		padding: 0 var(--container-padding);
+		gap: 1.5rem 2.5rem;
+	}
+
+	.cb-logos__list--copy {
+		display: none;
+	}
+}
+
+.cb-logos__inner {
+	padding-inline: var(--container-padding);
+}
+
+/* Directly under the home hero: the strip is the hero's footer (same navy, hairline above, rounded bottom). */
+.cb-hero--home + .cb-logos--marquee {
+	margin: 0 0 var(--section-inset);
+	padding-block: 1.75rem;
+	border-top: 1px solid color-mix(in srgb, var(--col-accent) 25%, transparent);
+	border-radius: 0 0 var(--radius-section) var(--radius-section);
+
+	& .cb-logos__label {
+		margin-bottom: 1rem;
+	}
+}

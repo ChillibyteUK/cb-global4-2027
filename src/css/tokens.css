@@ -1,0 +1,106 @@
+/*
+ * Design tokens — single source of truth for colour/spacing/type values.
+ *
+ * Breakpoints are NOT defined here. CSS custom properties can't be read inside
+ * an @media condition, so breakpoints live in src/build/tokens.config.js instead,
+ * and generate-utilities.js is what turns them into actual responsive CSS. Keep
+ * that file as the only place breakpoint pixel values are written down.
+ */
+
+:root {
+  /*
+   * Colour — SEMANTIC contract. Brands (brands/<brand>/brand.css, chosen by
+   * CB_BRAND in wp-config.php) override these same names; nothing in the CSS
+   * or blocks refers to a literal brand colour. The values here are neutral
+   * defaults so the theme renders sensibly with no brand loaded.
+   */
+  --col-white: #ffffff;
+  --col-black: #000000;
+  --col-primary: #1f2937;        /* main CTA / solid button / strong accent */
+  --col-primary-hover: #111827;
+  --col-on-primary: #ffffff;
+  --col-accent: #6b9bd1;         /* highlight on dark surfaces, accent buttons */
+  --col-on-accent: #111827;
+  --col-dark: #1f2937;           /* dark panels, header, footer */
+  --col-dark-line: #3b4658;      /* hairlines on dark */
+  --col-on-dark: #d5dbe3;        /* body text on dark */
+  --col-on-dark-muted: #aab3c0;  /* small print on dark */
+  --col-heading: #111827;
+  --col-text: #374151;
+  --col-muted: #5b6573;
+  --col-link: #2f5f93;           /* links + eyebrows on light */
+  --col-surface: #f3f4f6;        /* grey band */
+  --col-surface-2: #e9ecef;      /* icon circles, pills */
+  --col-surface-3: #dde3ea;      /* hover of surface-2 */
+  --col-divider: #dfe3e8;
+  --col-border: #cfd5dc;
+
+  --col-grey-100: var(--col-surface);
+  --col-grey-200: var(--col-divider);
+  --col-grey-300: var(--col-border);
+  --col-body: var(--col-text);
+  --col-body-bg: var(--col-white);
+
+  /* Type scale */
+  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-heading: var(--font-family-base);
+  --fs-base: 1rem;
+  --fs-h1: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-h4: 1.125rem;
+  --fs-h5: 1rem;
+  --fs-h6: 1rem;
+  --fs-small: 0.875rem;
+  --fs-lead: 1.0625rem;
+  --fs-label: 0.6875rem;
+  --fw-400: 400;
+  --fw-600: 600;
+  --fw-700: 700;
+
+  /* Semantic aliases — generate-utilities.js emits a matching .fw-* class
+	   for every custom property here, so these are free utility classes too
+	   (.fw-normal, .fw-semibold, .fw-bold), not just tokens for use in CSS. */
+  --fw-normal: var(--fw-400);
+  --fw-semibold: var(--fw-600);
+  --fw-bold: var(--fw-700);
+
+  --line-height-base: 1.5;
+  --line-height-heading: 1.15;
+  --heading-tracking: -0.5px;
+
+  /* Spacing scale — used by both hand-authored CSS and the utility generator */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+
+  /* Radii / shadows / motion */
+  --radius-sm: 0.5rem;     /* buttons, inputs */
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;    /* cards */
+  --radius-xl: 1.5rem;
+  --radius-section: 1.75rem; /* inset rounded bands */
+  --radius-pill: 999px;
+  --section-inset: 1rem;   /* outer margin of an inset band */
+  --section-pad: 6rem;     /* vertical padding of a section */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.12);
+  --transition: 150ms ease-in-out;
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --container-padding: 1.5rem;
+  --grid-columns: 12;
+  --grid-gutter: var(--space-3);
+
+  /* Minimum item width for .grid — override per instance with an
+	   inline style (e.g. style="--grid-min: 10rem") rather than adding
+	   a new class per layout. Smaller value = more columns fit. */
+  --grid-min: 16rem;
+
+  --nav-height: 4.5rem;
+}

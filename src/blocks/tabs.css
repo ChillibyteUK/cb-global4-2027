@@ -1,0 +1,130 @@
+/* Tabs: a vertical list of tab buttons beside a panel on desktop (flex), an accordion below 992px
+   (view.js moves each panel under its button). The list and the panels are independent columns,
+   so a tall panel never changes the height of the buttons. */
+.cb-tabs__grid {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.cb-tabs__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.cb-tabs__heading {
+	margin: 0;
+	font-size: inherit;
+}
+
+.cb-tabs__tab {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	width: 100%;
+	padding: 1rem 1.25rem;
+	border: 1.5px solid var(--col-divider);
+	border-radius: var(--radius-md);
+	background-color: var(--col-white);
+	color: var(--col-heading);
+	font: inherit;
+	font-weight: var(--fw-700);
+	text-align: left;
+	cursor: pointer;
+	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+
+	&:hover {
+		border-color: var(--col-border);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--col-accent);
+		outline-offset: 2px;
+	}
+}
+
+.cb-tabs__icon {
+	flex: none;
+	transition: transform 0.25s ease;
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.cb-tabs__panel {
+	padding: var(--space-3) 1.25rem var(--space-4);
+
+	& > :last-child {
+		margin-bottom: 0;
+	}
+}
+
+.cb-tabs__image {
+	margin-bottom: var(--space-3);
+
+	& img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-lg);
+	}
+}
+
+.cb-tabs__grid.is-enhanced .cb-tabs__panel[hidden] {
+	display: none;
+}
+
+.is-enhanced .cb-tabs__heading.is-open .cb-tabs__tab {
+	background-color: var(--col-surface);
+	border-color: var(--col-border);
+}
+
+.is-enhanced .cb-tabs__heading.is-open .cb-tabs__icon {
+	transform: rotate(45deg);
+}
+
+@media (min-width: 992px) {
+	.cb-tabs__grid.is-enhanced {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 3rem;
+	}
+
+	.is-enhanced .cb-tabs__list {
+		flex: 0 0 clamp(14rem, 32%, 20rem);
+	}
+
+	.cb-tabs__panels {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.is-enhanced .cb-tabs__panel {
+		padding: 0;
+	}
+
+	.cb-tabs__icon {
+		display: none;
+	}
+
+	.is-enhanced .cb-tabs__heading.is-open .cb-tabs__tab {
+		background-color: var(--col-primary);
+		border-color: var(--col-primary);
+		color: var(--col-on-primary);
+	}
+}
+
+.section--dark .cb-tabs__tab {
+	background-color: transparent;
+	border-color: var(--col-dark-line);
+	color: var(--col-white);
+}
+
+.section--dark .is-enhanced .cb-tabs__heading.is-open .cb-tabs__tab {
+	background-color: var(--col-accent);
+	border-color: var(--col-accent);
+	color: var(--col-on-accent);
+}

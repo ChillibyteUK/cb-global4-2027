@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/cards",
+	"title": "CB Cards",
+	"category": "cb-global4-2027",
+	"icon": "grid-view",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"style": { "type": "string", "default": "light" },
+		"columns": { "type": "number", "default": 3 },
+		"align": { "type": "string", "default": "left" },
+		"imageMode": { "type": "string", "default": "icon" },
+		"linkMode": { "type": "string", "default": "card" },
+		"linkLabel": { "type": "string", "default": "" },
+		"lastDark": { "type": "boolean", "default": false },
+		"featureFirst": { "type": "boolean", "default": false },
+		"overlap": { "type": "boolean", "default": false },
+		"buttonLabel": { "type": "string", "default": "" },
+		"buttonUrl": { "type": "string", "default": "" },
+		"buttonBlank": { "type": "boolean", "default": false },
+		"cards": { "type": "array", "default": [] }
+	},
+	"supports": { "anchor": true, "className": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

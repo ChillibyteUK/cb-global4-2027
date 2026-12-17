@@ -1,0 +1,77 @@
+/* Site footer: dark panel, rounded top corners, five columns. */
+#footer {
+	margin-top: var(--section-inset);
+	padding: 4rem var(--container-padding) 2.5rem;
+	border-radius: var(--radius-section) var(--radius-section) 0 0;
+	background-color: var(--col-dark);
+	color: var(--col-on-dark);
+	font-size: 0.8125rem;
+
+	& a {
+		color: var(--col-on-dark);
+		transition: color 0.3s;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--col-accent);
+		}
+	}
+
+	& .footer-grid {
+		display: grid;
+		gap: 2rem;
+		grid-template-columns: repeat(2, 1fr);
+
+		@media (min-width: 992px) {
+			grid-template-columns: repeat(5, 1fr);
+		}
+	}
+
+	& .footer-brand img {
+		height: 1.5rem;
+		width: auto;
+		margin-bottom: var(--space-3);
+	}
+
+	& .footer-heading {
+		margin: 0 0 var(--space-3);
+		font-size: var(--fs-label);
+		font-weight: var(--fw-700);
+		letter-spacing: 1.2px;
+		text-transform: uppercase;
+		color: var(--col-accent);
+	}
+
+	& .footer-menu {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		line-height: 2;
+	}
+
+	& .footer-phone {
+		font-weight: var(--fw-700);
+		color: var(--col-white);
+	}
+
+	& .footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-top: 3rem;
+		padding-top: var(--space-4);
+		border-top: 1px solid var(--col-dark-line);
+		font-size: 0.75rem;
+		color: var(--col-on-dark-muted);
+
+		& ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-1) var(--space-4);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+	}
+}

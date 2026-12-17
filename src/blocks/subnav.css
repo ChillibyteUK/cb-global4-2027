@@ -1,0 +1,49 @@
+/* Sub-navigation pill row (label + pills, current page filled dark). */
+.cb-subnav {
+	padding: var(--space-3) var(--container-padding) 0;
+}
+
+.cb-subnav__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.cb-subnav__label {
+	margin-right: var(--space-2);
+	font-size: var(--fs-label);
+	font-weight: var(--fw-700);
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	color: var(--col-muted);
+}
+
+.cb-subnav__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cb-subnav__pill {
+	text-decoration: none;
+
+	&.is-current,
+	&[aria-current="page"] {
+		background-color: var(--col-dark);
+		color: var(--col-white);
+
+		&:hover {
+			background-color: var(--col-dark);
+			transform: none;
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--col-link);
+		outline-offset: 2px;
+	}
+}

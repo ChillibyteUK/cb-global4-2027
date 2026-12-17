@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/intro",
+	"title": "CB Intro text",
+	"category": "cb-global4-2027",
+	"icon": "text",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"layout": { "type": "string", "default": "stack" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"buttons": { "type": "array", "default": [] }
+	},
+	"supports": { "anchor": true, "className": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

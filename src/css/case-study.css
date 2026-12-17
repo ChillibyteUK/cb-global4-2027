@@ -1,0 +1,101 @@
+/* Case study: story column beside a sticky "At a glance" card. */
+.cs-layout {
+	padding-block: 1.5rem 3rem;
+}
+
+.cs-layout__grid {
+	display: grid;
+	gap: 3rem;
+
+	@media (min-width: 992px) {
+		grid-template-columns: minmax(0, 1fr) 20rem;
+		gap: 4.5rem;
+		align-items: start;
+	}
+}
+
+/* Blocks inside the story column sit flush with it: no inset bands, no extra side padding. */
+.cs-layout__main {
+	min-width: 0;
+
+	& .section {
+		margin-inline: 0;
+		padding-inline: 0;
+		--section-pad: 1.5rem;
+	}
+
+	& .section--grey,
+	& .section--dark {
+		padding-inline: 2rem;
+	}
+
+	/* The first block's top edge lines up with the top of the sidebar card. */
+	& > :first-child {
+		margin-top: 0;
+		padding-top: 0;
+	}
+}
+
+.cs-glance {
+	padding: 1.75rem;
+	border-radius: var(--radius-xl);
+	background-color: var(--col-surface);
+
+	@media (min-width: 992px) {
+		position: sticky;
+		top: calc(var(--nav-height) + 2.5rem);
+	}
+
+	& .eyebrow {
+		margin-bottom: 1rem;
+	}
+
+	& dl {
+		display: grid;
+		gap: 1rem;
+		margin: 0;
+	}
+
+	& dt {
+		font-size: 0.75rem;
+		font-weight: var(--fw-700);
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		color: var(--col-muted);
+	}
+
+	& dd {
+		margin: 0.125rem 0 0;
+		font-weight: var(--fw-700);
+		color: var(--col-heading);
+	}
+}
+
+.cs-glance__actions {
+	margin-top: 1.5rem;
+}
+
+/* The story column is narrow: stack side-by-side blocks (image above text), keep the h2 and body at reading size. */
+.cs-layout__main .cb-split__grid[class] {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.cs-layout__main .cb-split__grid > :has(img) {
+	order: -1;
+}
+
+/* Narrow story column: section heads and tabs stack instead of going two-up. */
+.cs-layout__main .section-head {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.cs-layout__main .is-enhanced .cb-tabs__list {
+	@media (min-width: 992px) {
+		flex-basis: 13rem;
+	}
+}
+
+.cs-layout__main .section-head .lead,
+.cs-layout__main .section-head h2 {
+	max-width: none;
+}

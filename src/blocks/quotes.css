@@ -1,0 +1,216 @@
+/* Quotes: panel, dark quote card, rating-only. */
+.cb-quotes__panel {
+	display: grid;
+	gap: 2rem;
+	padding: 1.75rem;
+	border: 1.5px solid var(--col-divider);
+	border-radius: var(--radius-xl);
+	background-color: var(--col-white);
+	color: var(--col-text);
+
+	@media (min-width: 992px) {
+		gap: 3rem;
+		padding: 3rem;
+
+		&.has-rating {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: center;
+		}
+	}
+}
+
+.section--dark .cb-quotes__panel {
+	border-color: var(--col-dark-line);
+}
+
+.cb-quotes__figure {
+	margin: 0;
+}
+
+.cb-quotes__glyph {
+	display: block;
+	margin-bottom: 1.25rem;
+	color: var(--col-accent);
+}
+
+.cb-quotes__quote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	& p {
+		margin: 0;
+		font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+		line-height: 1.35;
+		letter-spacing: -0.4px;
+		color: var(--col-heading);
+	}
+}
+
+.cb-quotes__caption {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+	margin-top: 1.5rem;
+}
+
+.cb-quotes__avatar {
+	flex: none;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.cb-quotes__who {
+	display: grid;
+	gap: 0.125rem;
+	font-size: 0.9375rem;
+}
+
+.cb-quotes__name {
+	color: var(--col-heading);
+}
+
+.cb-quotes__role {
+	color: var(--col-muted);
+}
+
+/* Rating panel (static star badge) */
+.cb-quotes__rating {
+	display: grid;
+	gap: 0.75rem;
+	justify-items: start;
+	padding: 2rem;
+	border-radius: var(--radius-lg);
+	background-color: var(--col-surface);
+	color: var(--col-text);
+
+	& p {
+		margin: 0;
+	}
+}
+
+.cb-quotes__rating-label {
+	font-size: var(--fs-label);
+	font-weight: var(--fw-700);
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	color: var(--col-muted);
+}
+
+.cb-quotes__stars {
+	display: flex;
+	gap: 0.25rem;
+	color: var(--col-heading);
+}
+
+.cb-quotes__rating-headline {
+	font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+	font-weight: var(--fw-700);
+	line-height: 1.2;
+	color: var(--col-heading);
+}
+
+.cb-quotes__rating-meta {
+	font-size: 0.9375rem;
+}
+
+/* Quote card beside text, and rating-only */
+.cb-quotes__split {
+	display: grid;
+	gap: 2.5rem;
+	align-items: center;
+
+	@media (min-width: 992px) {
+		gap: 4rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+		&.is-solo {
+			grid-template-columns: minmax(0, 48rem);
+			justify-content: center;
+		}
+	}
+}
+
+.cb-quotes__text h2 {
+	margin: 0 0 1.25rem;
+}
+
+.cb-quotes__card {
+	display: grid;
+	gap: 2rem;
+	padding: 2rem;
+	border-radius: var(--radius-xl);
+	background-color: var(--col-dark);
+	color: var(--col-on-dark);
+
+	@media (min-width: 992px) {
+		padding: 2.5rem;
+	}
+
+	& .cb-quotes__quote p,
+	& .cb-quotes__name {
+		color: var(--col-white);
+	}
+
+	& .cb-quotes__role {
+		color: var(--col-on-dark-muted);
+	}
+
+	& .cb-quotes__rating {
+		background-color: rgb(255 255 255 / 0.06);
+		color: var(--col-on-dark);
+	}
+
+	& .cb-quotes__rating-headline,
+	& .cb-quotes__stars {
+		color: var(--col-white);
+	}
+
+	& .cb-quotes__rating-label {
+		color: var(--col-on-dark-muted);
+	}
+
+	& .link-arrow {
+		color: var(--col-accent);
+	}
+}
+
+/* On a dark band the card becomes an outline, not a second fill. */
+.section--dark .cb-quotes__card {
+	border: 1px solid var(--col-dark-line);
+	background-color: transparent;
+}
+
+.section--dark .cb-quotes__rating {
+	background-color: rgb(255 255 255 / 0.06);
+	color: var(--col-on-dark);
+}
+
+.section--dark .cb-quotes__rating-headline,
+.section--dark .cb-quotes__stars {
+	color: var(--col-white);
+}
+
+.section--dark .cb-quotes__rating-label {
+	color: var(--col-on-dark-muted);
+}
+
+.section--dark .cb-quotes__panel {
+	background-color: transparent;
+	color: var(--col-on-dark);
+
+	& .cb-quotes__quote p,
+	& .cb-quotes__name {
+		color: var(--col-white);
+	}
+
+	& .cb-quotes__role {
+		color: var(--col-on-dark-muted);
+	}
+}
+
+.section--dark .link-arrow {
+	color: var(--col-accent);
+}

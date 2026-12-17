@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-global4-2027/split",
+	"title": "CB Split (text + image / points)",
+	"category": "cb-global4-2027",
+	"icon": "columns",
+	"description": "Two-column section: text beside an image, a list of points, or a feature grid with a portrait image.",
+	"attributes": {
+		"tone": { "type": "string", "default": "white" },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"layout": { "type": "string", "default": "text-image" },
+		"imageSide": { "type": "string", "default": "right" },
+		"split": { "type": "string", "default": "50-50" },
+		"image": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageStyle": { "type": "string", "default": "photo" },
+		"blend": { "type": "boolean", "default": false },
+		"logo": { "type": "number", "default": 0 },
+		"logoUrl": { "type": "string", "default": "" },
+		"overlayLogo": { "type": "number", "default": 0 },
+		"overlayLogoUrl": { "type": "string", "default": "" },
+		"points": { "type": "array", "default": [] },
+		"buttons": { "type": "array", "default": [] },
+		"finePrint": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

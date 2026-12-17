@@ -1,0 +1,185 @@
+{
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        {
+          "name": "white",
+          "slug": "white",
+          "color": "#ffffff",
+          "origin": "theme"
+        },
+        {
+          "name": "black",
+          "slug": "black",
+          "color": "#000000",
+          "origin": "theme"
+        },
+        {
+          "name": "primary",
+          "slug": "primary",
+          "color": "#1f2937",
+          "origin": "theme"
+        },
+        {
+          "name": "primary-hover",
+          "slug": "primary-hover",
+          "color": "#111827",
+          "origin": "theme"
+        },
+        {
+          "name": "on-primary",
+          "slug": "on-primary",
+          "color": "#ffffff",
+          "origin": "theme"
+        },
+        {
+          "name": "accent",
+          "slug": "accent",
+          "color": "#6b9bd1",
+          "origin": "theme"
+        },
+        {
+          "name": "on-accent",
+          "slug": "on-accent",
+          "color": "#111827",
+          "origin": "theme"
+        },
+        {
+          "name": "dark",
+          "slug": "dark",
+          "color": "#1f2937",
+          "origin": "theme"
+        },
+        {
+          "name": "dark-line",
+          "slug": "dark-line",
+          "color": "#3b4658",
+          "origin": "theme"
+        },
+        {
+          "name": "on-dark",
+          "slug": "on-dark",
+          "color": "#d5dbe3",
+          "origin": "theme"
+        },
+        {
+          "name": "on-dark-muted",
+          "slug": "on-dark-muted",
+          "color": "#aab3c0",
+          "origin": "theme"
+        },
+        {
+          "name": "heading",
+          "slug": "heading",
+          "color": "#111827",
+          "origin": "theme"
+        },
+        {
+          "name": "text",
+          "slug": "text",
+          "color": "#374151",
+          "origin": "theme"
+        },
+        {
+          "name": "muted",
+          "slug": "muted",
+          "color": "#5b6573",
+          "origin": "theme"
+        },
+        {
+          "name": "link",
+          "slug": "link",
+          "color": "#2f5f93",
+          "origin": "theme"
+        },
+        {
+          "name": "surface",
+          "slug": "surface",
+          "color": "#f3f4f6",
+          "origin": "theme"
+        },
+        {
+          "name": "surface-2",
+          "slug": "surface-2",
+          "color": "#e9ecef",
+          "origin": "theme"
+        },
+        {
+          "name": "surface-3",
+          "slug": "surface-3",
+          "color": "#dde3ea",
+          "origin": "theme"
+        },
+        {
+          "name": "divider",
+          "slug": "divider",
+          "color": "#dfe3e8",
+          "origin": "theme"
+        },
+        {
+          "name": "border",
+          "slug": "border",
+          "color": "#cfd5dc",
+          "origin": "theme"
+        }
+      ]
+    },
+    "typography": {
+      "fontSizes": [
+        {
+          "name": "base",
+          "slug": "base",
+          "size": "1rem"
+        },
+        {
+          "name": "h1",
+          "slug": "h1",
+          "size": "clamp(2.25rem, 1.8rem + 2vw, 3.25rem)"
+        },
+        {
+          "name": "h2",
+          "slug": "h2",
+          "size": "clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem)"
+        },
+        {
+          "name": "h3",
+          "slug": "h3",
+          "size": "1.25rem"
+        },
+        {
+          "name": "h4",
+          "slug": "h4",
+          "size": "1.125rem"
+        },
+        {
+          "name": "h5",
+          "slug": "h5",
+          "size": "1rem"
+        },
+        {
+          "name": "h6",
+          "slug": "h6",
+          "size": "1rem"
+        },
+        {
+          "name": "small",
+          "slug": "small",
+          "size": "0.875rem"
+        },
+        {
+          "name": "lead",
+          "slug": "lead",
+          "size": "1.0625rem"
+        },
+        {
+          "name": "label",
+          "slug": "label",
+          "size": "0.6875rem"
+        }
+      ]
+    }
+  }
+}
