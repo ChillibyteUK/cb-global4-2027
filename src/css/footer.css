@@ -27,9 +27,8 @@
 		}
 	}
 
-	& .footer-brand img {
-		height: 1.5rem;
-		width: auto;
+	& .footer-brand .cb-logo {
+		height: 2.5rem;
 		margin-bottom: var(--space-3);
 	}
 
