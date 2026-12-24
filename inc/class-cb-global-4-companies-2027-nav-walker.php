@@ -35,6 +35,13 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 		protected $panel_label = '';
 
 		/**
+		 * Whether that panel is short enough to stay in one column.
+		 *
+		 * @var bool
+		 */
+		protected $panel_single = false;
+
+		/**
 		 * Notes whether a dropdown should render as a panel before walking it.
 		 *
 		 * @param object $element           Menu item.
@@ -51,7 +58,8 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 				$children = $children_elements[ $element->ID ] ?? array();
 				$filled   = array_filter( $children, static fn( $child ) => '' !== cb_global4_2027_menu_field( $child, 'intro' ) );
 				if ( count( $filled ) * 2 > count( $children ) ) {
-					$this->panel_label = $element->title;
+					$this->panel_label  = $element->title;
+					$this->panel_single = count( $children ) <= 6;
 				}
 			}
 			parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
@@ -67,7 +75,7 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 		 */
 		public function start_lvl( &$output, $depth = 0, $args = null ) {
 			$panel   = 0 === $depth && '' !== $this->panel_label;
-			$output .= '<ul class="dropdown-menu' . ( $panel ? ' dropdown-menu--panel' : '' ) . '" id="' . esc_attr( $this->current_submenu_id ) . '">';
+			$output .= '<ul class="dropdown-menu' . ( $panel ? ' dropdown-menu--panel' . ( $this->panel_single ? ' dropdown-menu--single' : '' ) : '' ) . '" id="' . esc_attr( $this->current_submenu_id ) . '">';
 			if ( $panel ) {
 				$output .= '<li class="dropdown-menu__label" aria-hidden="true">' . esc_html( $this->panel_label ) . '</li>';
 			}

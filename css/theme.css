@@ -753,6 +753,11 @@ dd {
 			display: grid;
 		}
 
+		.dropdown-menu--single:is(#masthead .dropdown-menu--panel) {
+			width: min(26rem, 100%);
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 		:is(#masthead .dropdown-menu--panel) .dropdown-menu__label {
 			display: block;
 			grid-column: 1 / -1;
