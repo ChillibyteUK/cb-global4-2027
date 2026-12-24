@@ -14,6 +14,23 @@ export function initNavDropdowns() {
 		toggle.setAttribute('aria-expanded', 'false');
 	}
 
+	// Panels are positioned against the navbar: start each one under its own
+	// toggle, pulled back where it would run past the navbar's right edge.
+	function place(toggle, menu) {
+		if (!menu.classList.contains('dropdown-menu--panel') || !menu.offsetWidth) return;
+		const bar = menu.offsetParent.getBoundingClientRect();
+		const left = toggle.getBoundingClientRect().left - bar.left - 24;
+		menu.style.setProperty('--panel-left', `${Math.max(0, Math.min(left, bar.width - menu.offsetWidth))}px`);
+	}
+
+	window.addEventListener('resize', () => {
+		toggles.forEach((toggle) => {
+			if (toggle.getAttribute('aria-expanded') !== 'true') return;
+			const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+			if (menu) place(toggle, menu);
+		});
+	});
+
 	function closeAllExcept(except) {
 		toggles.forEach((toggle) => {
 			if (toggle !== except) close(toggle);
@@ -29,6 +46,7 @@ export function initNavDropdowns() {
 			const isOpen = menu.classList.toggle('is-open');
 			toggle.setAttribute('aria-expanded', String(isOpen));
 			closeAllExcept(toggle);
+			if (isOpen) place(toggle, menu);
 		});
 	});
 
