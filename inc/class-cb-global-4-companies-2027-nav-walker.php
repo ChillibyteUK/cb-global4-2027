@@ -27,6 +27,37 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 		protected $current_submenu_id = '';
 
 		/**
+		 * Label of the submenu being opened when it renders as a desktop panel
+		 * (most children are pages with a menu intro), otherwise an empty string.
+		 *
+		 * @var string
+		 */
+		protected $panel_label = '';
+
+		/**
+		 * Notes whether a dropdown should render as a panel before walking it.
+		 *
+		 * @param object $element           Menu item.
+		 * @param array  $children_elements Remaining children, keyed by parent ID.
+		 * @param int    $max_depth         Max depth.
+		 * @param int    $depth             Current depth.
+		 * @param array  $args              Walker args.
+		 * @param string $output            Passed by reference.
+		 * @return void
+		 */
+		public function display_element( $element, &$children_elements, $max_depth, $depth, $args, &$output ) {
+			if ( $element && 0 === $depth ) {
+				$this->panel_label = '';
+				$children = $children_elements[ $element->ID ] ?? array();
+				$filled   = array_filter( $children, static fn( $child ) => '' !== cb_global4_2027_menu_field( $child, 'intro' ) );
+				if ( count( $filled ) * 2 > count( $children ) ) {
+					$this->panel_label = $element->title;
+				}
+			}
+			parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
+		}
+
+		/**
 		 * Starts the list before the elements are added.
 		 *
 		 * @param string   $output Passed by reference.
@@ -35,7 +66,11 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 		 * @return void
 		 */
 		public function start_lvl( &$output, $depth = 0, $args = null ) {
-			$output .= '<ul class="dropdown-menu" id="' . esc_attr( $this->current_submenu_id ) . '">';
+			$panel   = 0 === $depth && '' !== $this->panel_label;
+			$output .= '<ul class="dropdown-menu' . ( $panel ? ' dropdown-menu--panel' : '' ) . '" id="' . esc_attr( $this->current_submenu_id ) . '">';
+			if ( $panel ) {
+				$output .= '<li class="dropdown-menu__label" aria-hidden="true">' . esc_html( $this->panel_label ) . '</li>';
+			}
 		}
 
 		/**
@@ -65,6 +100,9 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 			$is_current   = in_array( 'current-menu-item', $item->classes, true );
 
 			$li_classes = array( 'nav-item' );
+			if ( in_array( 'nav-desktop-only', $item->classes, true ) ) {
+				$li_classes[] = 'nav-desktop-only';
+			}
 			if ( $has_children ) {
 				$li_classes[] = 'dropdown';
 			}
@@ -88,8 +126,32 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 				if ( $is_current ) {
 					$output .= ' aria-current="page"';
 				}
-				$output .= '>' . esc_html( $item->title ) . '</a>';
+				$output .= '>';
+				$output .= ( $depth && '' !== $this->panel_label ) ? $this->panel_item( $item ) : esc_html( $item->title );
+				$output .= '</a>';
 			}
+		}
+
+		/**
+		 * Inner markup of a panel link: icon tile, title and intro. Below the
+		 * nav breakpoint only the menu item's own title shows (see header.css).
+		 *
+		 * @param WP_Post $item Menu item.
+		 * @return string
+		 */
+		protected function panel_item( $item ) {
+			$icon  = get_icon( cb_global4_2027_menu_field( $item, 'icon' ) );
+			$intro = cb_global4_2027_menu_field( $item, 'intro' );
+			$title = cb_global4_2027_menu_field( $item, 'title' );
+			$title = '' !== $title ? $title : $item->title;
+
+			$html  = '<span class="nav-panel__mobile">' . esc_html( $item->title ) . '</span>';
+			$html .= '<span class="nav-panel__icon" aria-hidden="true">' . $icon . '</span>';
+			$html .= '<span class="nav-panel__text"><span class="nav-panel__title">' . esc_html( $title ) . '</span>';
+			if ( '' !== $intro ) {
+				$html .= '<span class="nav-panel__intro">' . esc_html( $intro ) . '</span>';
+			}
+			return $html . '</span>';
 		}
 
 		/**

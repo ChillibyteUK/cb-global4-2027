@@ -23,6 +23,7 @@ define( 'CB_GLOBAL4_2027_DIR', get_template_directory() );
 require_once CB_GLOBAL4_2027_DIR . '/inc/setup.php';
 require_once CB_GLOBAL4_2027_DIR . '/inc/enqueue.php';
 require_once CB_GLOBAL4_2027_DIR . '/inc/brand.php';
+require_once CB_GLOBAL4_2027_DIR . '/inc/menu-fields.php';
 require_once CB_GLOBAL4_2027_DIR . '/inc/class-cb-global-4-companies-2027-nav-walker.php';
 require_once CB_GLOBAL4_2027_DIR . '/inc/blocks.php';
 require_once CB_GLOBAL4_2027_DIR . '/inc/block-helpers.php';
