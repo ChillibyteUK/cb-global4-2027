@@ -9,7 +9,7 @@
 
       .st0, .st1 {
         fill: none;
-        stroke: #000;
+        stroke: currentColor;
         stroke-linecap: round;
         stroke-linejoin: round;
       }

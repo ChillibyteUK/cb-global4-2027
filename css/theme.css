@@ -658,6 +658,9 @@ dd {
 		color: var(--col-white);
 		border-color: var(--col-dark-line);
 	}
+#masthead .navbar-nav > .nav-item > .nav-link.active {
+		color: var(--col-accent);
+	}
 #masthead .nav-link {
 		color: var(--col-white);
 		font-size: 0.8125rem;
@@ -753,11 +756,6 @@ dd {
 			display: grid;
 		}
 
-		.dropdown-menu--single:is(#masthead .dropdown-menu--panel) {
-			width: min(26rem, 100%);
-			grid-template-columns: minmax(0, 1fr);
-		}
-
 		:is(#masthead .dropdown-menu--panel) .dropdown-menu__label {
 			display: block;
 			grid-column: 1 / -1;
@@ -788,7 +786,7 @@ dd {
 
 				:is(:is(:is(#masthead .dropdown-menu--panel) .nav-link):hover,:is(:is(#masthead .dropdown-menu--panel) .nav-link):focus-visible,[aria-current="page"]:is(:is(#masthead .dropdown-menu--panel) .nav-link)) .nav-panel__icon {
 					background-color: var(--col-dark);
-					color: var(--col-accent);
+					color: var(--col-white);
 				}
 
 		:is(#masthead .dropdown-menu--panel) .nav-panel__mobile {

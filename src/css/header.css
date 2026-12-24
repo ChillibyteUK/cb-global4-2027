@@ -34,6 +34,10 @@
 		border-color: var(--col-dark-line);
 	}
 
+	& .navbar-nav > .nav-item > .nav-link.active {
+		color: var(--col-accent);
+	}
+
 	& .nav-link {
 		color: var(--col-white);
 		font-size: 0.8125rem;
@@ -134,11 +138,6 @@
 			display: grid;
 		}
 
-		&.dropdown-menu--single {
-			width: min(26rem, 100%);
-			grid-template-columns: minmax(0, 1fr);
-		}
-
 		& .dropdown-menu__label {
 			display: block;
 			grid-column: 1 / -1;
@@ -169,7 +168,7 @@
 
 				& .nav-panel__icon {
 					background-color: var(--col-dark);
-					color: var(--col-accent);
+					color: var(--col-white);
 				}
 			}
 		}

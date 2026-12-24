@@ -35,11 +35,11 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 		protected $panel_label = '';
 
 		/**
-		 * Whether that panel is short enough to stay in one column.
+		 * Whether the page being viewed sits under the dropdown being walked.
 		 *
 		 * @var bool
 		 */
-		protected $panel_single = false;
+		protected $section_current = false;
 
 		/**
 		 * Notes whether a dropdown should render as a panel before walking it.
@@ -54,15 +54,69 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 		 */
 		public function display_element( $element, &$children_elements, $max_depth, $depth, $args, &$output ) {
 			if ( $element && 0 === $depth ) {
-				$this->panel_label = '';
+				$this->panel_label     = '';
+				$this->section_current = $this->is_section_current( $children_elements[ $element->ID ] ?? array() );
 				$children = $children_elements[ $element->ID ] ?? array();
 				$filled   = array_filter( $children, static fn( $child ) => '' !== cb_global4_2027_menu_field( $child, 'intro' ) );
 				if ( count( $filled ) * 2 > count( $children ) ) {
-					$this->panel_label  = $element->title;
-					$this->panel_single = count( $children ) <= 6;
+					$this->panel_label = $element->title;
 				}
 			}
 			parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
+		}
+
+		/**
+		 * URLs that have their own top-level link in the menu being walked.
+		 *
+		 * @var string[]
+		 */
+		protected $top_urls = array();
+
+		/**
+		 * Notes the top-level links, then walks as usual.
+		 *
+		 * @param array $elements  Menu items.
+		 * @param int   $max_depth Max depth.
+		 * @param mixed ...$args   Walker args.
+		 * @return string
+		 */
+		public function walk( $elements, $max_depth, ...$args ) {
+			$this->top_urls = array();
+			foreach ( $elements as $element ) {
+				if ( ! $element->menu_item_parent ) {
+					$this->top_urls[] = $element->url;
+				}
+			}
+			return parent::walk( $elements, $max_depth, ...$args );
+		}
+
+		/**
+		 * Is the current page one of these items, or somewhere below one (a child
+		 * page, a news post, a case study)? Compared by URL path. Desktop-only
+		 * shortcuts, and repeats of a top-level link, don't count, so a page only
+		 * lights its own section.
+		 *
+		 * @param array $children Menu items in one dropdown.
+		 * @return bool
+		 */
+		protected function is_section_current( $children ) {
+			$here = trailingslashit( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH ) );
+			$host = wp_parse_url( home_url(), PHP_URL_HOST );
+
+			foreach ( $children as $child ) {
+				if ( in_array( 'nav-desktop-only', (array) $child->classes, true ) || in_array( $child->url, $this->top_urls, true ) ) {
+					continue;
+				}
+				if ( in_array( 'current-menu-item', (array) $child->classes, true ) ) {
+					return true;
+				}
+				$url  = wp_parse_url( $child->url );
+				$path = trailingslashit( $url['path'] ?? '' );
+				if ( '/' !== $path && ( $url['host'] ?? $host ) === $host && str_starts_with( $here, $path ) ) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		/**
@@ -75,7 +129,7 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 		 */
 		public function start_lvl( &$output, $depth = 0, $args = null ) {
 			$panel   = 0 === $depth && '' !== $this->panel_label;
-			$output .= '<ul class="dropdown-menu' . ( $panel ? ' dropdown-menu--panel' . ( $this->panel_single ? ' dropdown-menu--single' : '' ) : '' ) . '" id="' . esc_attr( $this->current_submenu_id ) . '">';
+			$output .= '<ul class="dropdown-menu' . ( $panel ? ' dropdown-menu--panel' : '' ) . '" id="' . esc_attr( $this->current_submenu_id ) . '">';
 			if ( $panel ) {
 				$output .= '<li class="dropdown-menu__label" aria-hidden="true">' . esc_html( $this->panel_label ) . '</li>';
 			}
@@ -120,7 +174,7 @@ if ( ! class_exists( 'CB_Global_4_Companies_2027_Nav_Walker' ) ) {
 			if ( $has_children ) {
 				// Dropdown parents never navigate — the whole item is the toggle.
 				$this->current_submenu_id = 'dropdown-' . $item->ID;
-				$output                  .= '<button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="' . esc_attr( $this->current_submenu_id ) . '">';
+				$output                  .= '<button type="button" class="nav-link dropdown-toggle' . ( $this->section_current ? ' active' : '' ) . '" aria-haspopup="true" aria-expanded="false" aria-controls="' . esc_attr( $this->current_submenu_id ) . '">';
 				$output                  .= '<span>' . esc_html( $item->title ) . '</span>';
 				$output                  .= '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>';
 				$output                  .= '</button>';
